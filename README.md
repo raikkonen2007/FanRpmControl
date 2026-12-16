@@ -2,6 +2,10 @@
 
 ASUS TUF Gaming FX505DU용 트레이 팬 컨트롤러입니다. 목표 RPM을 **100RPM 단위**로 정하면, 실제 RPM을 읽으면서 PWM 듀티를 자동으로 보정해 그 값을 따라가게 합니다.
 
+## 다운로드
+- **[`release/FanRpmControl-small.zip`](release/FanRpmControl-small.zip)** (약 100KB): [.NET 8 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/8.0)이 설치되어 있어야 실행됩니다. 처음 실행할 때 런타임이 없으면 Windows가 설치 링크를 띄워 줍니다.
+- 설치 없이 바로 실행되는 full 버전(약 66MB)은 용량이 커서 저장소에 넣지 않았습니다. 필요하면 아래 "빌드" 항목대로 직접 빌드하세요.
+
 ## 요구 사항
 - Windows 10/11 64비트
 - **ASUS System Control Interface** 드라이버
