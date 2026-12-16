@@ -3,7 +3,7 @@
 <p align="center">ASUS TUF 노트북 쿨링팬을 <b>100 RPM 단위</b>로 조절하는 Windows용 팬 컨트롤러<br><i>목표 RPM을 정하면, 실제 RPM을 읽어 가며 팬 출력을 자동으로 맞춥니다.</i></p>
 
 <p align="center">
-  <a href="https://github.com/raikkonen2007/FanRpmControl/releases/latest"><img src="https://img.shields.io/badge/Download-FanRpmControl-green.svg?style=flat&logo=github" alt="Download"/></a>
+  <a href="/FanRpmControl.zip?raw=true"><img src="https://img.shields.io/badge/Download-FanRpmControl-green.svg?style=flat&logo=download" alt="Download"/></a>
   <a href="https://github.com/raikkonen2007/FanRpmControl/releases/latest"><img src="https://img.shields.io/github/v/release/raikkonen2007/FanRpmControl?style=flat" alt="Release"/></a>
   <a href="https://github.com/raikkonen2007/FanRpmControl/actions/workflows/build.yml"><img src="https://github.com/raikkonen2007/FanRpmControl/actions/workflows/build.yml/badge.svg" alt="Build"/></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat&logo=windows" alt="Platform"/>
@@ -40,13 +40,9 @@
 
 ### 설치
 
-1. [Releases](https://github.com/raikkonen2007/FanRpmControl/releases/latest)에서 zip을 받습니다.
-
-   | 파일 | 설명 |
-   |---|---|
-   | `FanRpmControl-vX.Y.Z-win-x64.zip` | **권장.** .NET 런타임 포함, 설치 없이 실행 (약 66MB) |
-   | `FanRpmControl-vX.Y.Z-win-x64-framework-dependent.zip` | [.NET 8 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/8.0) 필요 (약 100KB) |
-
+1. 아래 중 하나를 받습니다.
+   - **[`FanRpmControl.zip`](/FanRpmControl.zip?raw=true)** (약 100KB): 저장소에 있는 최신 빌드입니다. [.NET 8 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/8.0)이 필요합니다. 런타임이 없으면 처음 실행할 때 Windows가 설치 링크를 띄웁니다.
+   - **[Releases](https://github.com/raikkonen2007/FanRpmControl/releases/latest)**: 버전별 배포판입니다. 설치 없이 실행되는 `…-win-x64.zip`(약 66MB)도 여기서 받을 수 있습니다.
 2. 원하는 폴더에 압축을 풉니다.
 3. `FanRpmControl.exe`를 실행합니다. 관리자 권한 요청(UAC)이 뜨면 허용하세요.
 
