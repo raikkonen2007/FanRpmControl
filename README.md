@@ -148,7 +148,7 @@ GPU 온도를 감시하면 절전 중인 그래픽카드가 깨어날 수 있습
 dotnet publish src/FanRpmControl -c Release -o out
 ```
 
-.NET 8 SDK가 필요합니다. Visual Studio에서는 `FanRpmControl.sln`을 열면 됩니다.
+.NET 8 SDK가 필요합니다. Visual Studio에서는 `src/FanRpmControl.sln`을 열면 됩니다.
 
 <details>
 <summary>폴더 구성</summary>
