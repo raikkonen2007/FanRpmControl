@@ -1,0 +1,43 @@
+name: Release
+
+# v0.1.0 같은 태그를 push하면 Windows에서 빌드해 Releases에 zip을 첨부합니다.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          # 설치 없이 실행되는 버전 (.NET 런타임 포함)
+          dotnet publish FanRpmControl.csproj -c Release -o out/full -p:Version=$version
+          # .NET 8 데스크톱 런타임이 필요한 작은 버전
+          dotnet publish FanRpmControl.csproj -c Release -o out/small -p:Version=$version `
+            -p:SelfContained=false -p:EnableCompressionInSingleFile=false
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          Compress-Archive -Path out/full/FanRpmControl.exe, README.md `
+            -DestinationPath "FanRpmControl-$tag-win-x64.zip"
+          Compress-Archive -Path out/small/FanRpmControl.exe, README.md `
+            -DestinationPath "FanRpmControl-$tag-win-x64-framework-dependent.zip"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: FanRpmControl-*.zip
+          generate_release_notes: true
