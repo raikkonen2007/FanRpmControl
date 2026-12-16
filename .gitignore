@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+out-small/
+dist/
+*.exe
+*.pdb
