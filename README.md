@@ -154,12 +154,15 @@ dotnet publish -c Release -o out
 
 .NET 8 SDK가 필요합니다.
 
-`v` 태그를 push하면 GitHub Actions가 빌드한 zip을 [Releases](https://github.com/raikkonen2007/FanRpmControl/releases)에 올립니다.
+새 버전은 GitHub Actions가 빌드해서 [Releases](https://github.com/raikkonen2007/FanRpmControl/releases)에 올립니다.
 
-```bash
-git tag v0.1.1
-git push origin v0.1.1
-```
+- **웹에서:** [Actions → Release](https://github.com/raikkonen2007/FanRpmControl/actions/workflows/release.yml) → **Run workflow** → 버전(예: `v0.1.1`) 입력 → 실행
+- **명령줄에서:**
+
+  ```bash
+  git tag v0.1.1
+  git push origin v0.1.1
+  ```
 
 ## 사용한 구성 요소
 
