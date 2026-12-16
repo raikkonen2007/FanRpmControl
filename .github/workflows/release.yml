@@ -43,9 +43,9 @@ jobs:
         run: |
           $version = $env:TAG.TrimStart('v')
           # 설치 없이 실행되는 버전 (.NET 런타임 포함)
-          dotnet publish FanRpmControl.csproj -c Release -o out/full -p:Version=$version
+          dotnet publish src/FanRpmControl/FanRpmControl.csproj -c Release -o out/full -p:Version=$version
           # .NET 8 데스크톱 런타임이 필요한 작은 버전
-          dotnet publish FanRpmControl.csproj -c Release -o out/small -p:Version=$version `
+          dotnet publish src/FanRpmControl/FanRpmControl.csproj -c Release -o out/small -p:Version=$version `
             -p:SelfContained=false -p:EnableCompressionInSingleFile=false
 
       - name: Package

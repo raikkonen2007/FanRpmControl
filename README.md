@@ -145,10 +145,23 @@ GPU 온도를 감시하면 절전 중인 그래픽카드가 깨어날 수 있습
 ## 빌드 및 배포
 
 ```bash
-dotnet publish -c Release -o out
+dotnet publish src/FanRpmControl -c Release -o out
 ```
 
-.NET 8 SDK가 필요합니다.
+.NET 8 SDK가 필요합니다. Visual Studio에서는 `FanRpmControl.sln`을 열면 됩니다.
+
+<details>
+<summary>폴더 구성</summary>
+
+```
+src/FanRpmControl/
+├─ Program.cs        진입점
+├─ Core/             설정, 팬 제어 로직 (피드백·안전장치·캘리브레이션)
+├─ Hardware/         ASUS 드라이버, ATKACPI, GPU·배터리 온도, 진단
+└─ UI/               메인 창, 트레이, 단축키·휠 입력
+```
+
+</details>
 
 새 버전은 GitHub Actions가 빌드해서 [Releases](https://github.com/raikkonen2007/FanRpmControl/releases)에 올립니다.
 
